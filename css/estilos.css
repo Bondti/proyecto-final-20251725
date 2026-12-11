@@ -222,7 +222,7 @@ button:focus-visible {
 .afiche-dibujo {
   display: block;
   width: 100%;
-  height: clamp(230px, 36vw, 600px);
+  height: max(230px, 37.5vw);
   margin-top: 2.5rem;
   object-fit: cover;
   object-position: center bottom;
