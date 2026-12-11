@@ -1,0 +1,720 @@
+/* =========================================================
+   Hierro Caribe Fitness — estilos propios
+   Se enlaza DESPUÉS de bootstrap.min.css para que estas
+   reglas tengan prioridad sobre las de Bootstrap.
+
+   IDEA DE DISEÑO: un afiche caribeño. El disco de la pesa es
+   el sol saliendo del mar, por eso se repiten los círculos,
+   las olas y los colores planos (sin fotos ni degradados).
+
+   Paleta (4 colores):
+     --marino #0E3B43  textos, mar y fondos oscuros
+     --coral  #FF6F4E  sol / disco, fondos de acento
+     --sol    #FFC642  cielo, fondos de acento
+     --espuma #F3FAF7  fondo de la página y texto sobre marino
+   Fuentes (2): Unbounded para títulos, Figtree para texto.
+   ========================================================= */
+
+:root {
+  --marino: #0E3B43;
+  --coral: #FF6F4E;
+  --sol: #FFC642;
+  --espuma: #F3FAF7;
+}
+
+/* ---------- BOX MODEL: border-box en todo ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* ---------- SELECTORES DE ETIQUETA ---------- */
+/* Deja espacio para que el menú fijo no tape el título al usar #horario */
+html {
+  scroll-padding-top: 100px;
+}
+
+body {
+  margin: 0;
+  font-family: "Figtree", sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--marino);
+  background-color: var(--espuma);
+}
+
+/* clamp(mínimo, ideal, máximo): el título crece con la pantalla */
+h1,
+h2,
+h3 {
+  font-family: "Unbounded", sans-serif;
+  font-weight: 700;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2rem, 5.2vw, 4rem);
+}
+
+h2 {
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+h3 {
+  font-size: 1.15rem;
+}
+
+a {
+  color: var(--marino);
+  font-weight: 600;
+  text-decoration-color: var(--coral);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+}
+
+/* PSEUDOCLASE :hover en enlaces */
+a:hover {
+  color: var(--marino);
+  background-color: var(--sol);
+}
+
+/* Borde visible al navegar con el teclado */
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--coral);
+  outline-offset: 3px;
+}
+
+/* ---------- SELECTOR DE ID + POSITION: MENÚ FIJO ---------- */
+/* sticky: se queda arriba al hacer scroll y no tapa el contenido */
+#encabezado {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: var(--espuma);
+  border-bottom: 4px solid var(--marino);
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: "Unbounded", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--marino);
+}
+
+.marca:hover {
+  background-color: transparent;
+}
+
+/* SELECTOR DESCENDIENTE: enlaces dentro del menú */
+#menu-principal .nav-link {
+  color: var(--marino);
+  font-weight: 600;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+}
+
+#menu-principal .nav-link:hover,
+#menu-principal .nav-link.active {
+  background-color: var(--sol);
+}
+
+.navbar-toggler {
+  border: 3px solid var(--marino);
+  border-radius: 999px;
+}
+
+/* En pantalla ancha el logo va centrado: enlaces | logo | botón */
+@media (min-width: 992px) {
+  .marca {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- BOTONES ---------- */
+.boton-marino,
+.boton-linea {
+  font-weight: 700;
+  color: var(--marino);
+  padding: 0.75rem 1.75rem;
+  border: 3px solid var(--marino);
+  border-radius: 999px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.boton-marino {
+  background-color: var(--marino);
+  color: var(--espuma);
+}
+
+.boton-chico {
+  padding: 0.35rem 1.2rem;
+}
+
+/* PSEUDOCLASE :hover: el botón sube y deja una sombra sólida */
+.boton-marino:hover,
+.boton-linea:hover {
+  background-color: var(--espuma);
+  border-color: var(--marino);
+  color: var(--marino);
+  transform: translateY(-4px);
+  box-shadow: 0 6px 0 var(--marino);
+}
+
+/* ---------- SECCIONES ---------- */
+.bloque {
+  padding: 5.5rem 0;
+}
+
+.bloque-titulo {
+  max-width: 40rem;
+  margin: 0 auto 3rem;
+  text-align: center;
+}
+
+.fondo-sol {
+  background-color: var(--sol);
+}
+
+/* ---------- AFICHE (sección principal de inicio) ---------- */
+.afiche {
+  background-color: var(--sol);
+  padding-top: 4rem;
+  text-align: center;
+  overflow: hidden;
+}
+
+.afiche-texto {
+  max-width: 34rem;
+  margin: 1.25rem auto 1.75rem;
+  font-size: 1.15rem;
+  text-wrap: balance;
+}
+
+/* El dibujo ocupa todo el ancho y el mar toca la sección de abajo */
+.afiche-dibujo {
+  display: block;
+  width: 100%;
+  height: clamp(230px, 36vw, 600px);
+  margin-top: 2.5rem;
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+/* ---------- FRASE CON LAS CIFRAS ---------- */
+.frase {
+  background-color: var(--marino);
+  color: var(--espuma);
+  padding: 2rem 0 4.5rem;
+}
+
+.frase p {
+  max-width: 56rem;
+  margin: 0 auto;
+  font-family: "Unbounded", sans-serif;
+  font-size: clamp(1.2rem, 2.6vw, 1.9rem);
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.frase strong {
+  color: var(--sol);
+}
+
+/* ---------- DISCOS: todas las ilustraciones son círculos ---------- */
+.disco {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border: 6px solid var(--marino);
+  border-radius: 50%;
+}
+
+/* Sobre fondo marino el borde cambia de color para que se vea */
+.ventajas > div:nth-child(3) .disco,
+.boletos > div:nth-child(3n) .disco {
+  border-color: var(--coral);
+}
+
+/* ---------- VENTAJAS (3 bloques de inicio) ---------- */
+.ventaja {
+  background-color: var(--sol);
+  border-radius: 32px;
+  padding: 2rem;
+}
+
+/* PSEUDOCLASE ESTRUCTURAL: cada columna tiene su color */
+.ventajas > div:nth-child(2) .ventaja {
+  background-color: var(--coral);
+}
+
+.ventajas > div:nth-child(3) .ventaja {
+  background-color: var(--marino);
+  color: var(--espuma);
+}
+
+.ventaja .disco {
+  width: 110px;
+  margin-bottom: 1.5rem;
+}
+
+.ventaja p {
+  margin: 0;
+}
+
+/* ---------- CLASES DE INICIO ---------- */
+.clase {
+  text-align: center;
+}
+
+.clase .disco {
+  max-width: 290px;
+  margin: 0 auto 1.25rem;
+  transition: transform 0.4s;
+}
+
+.clase:hover .disco {
+  transform: rotate(-8deg);
+}
+
+.clase p {
+  margin: 0;
+}
+
+/* PSEUDOCLASE ESTRUCTURAL: la clase del medio baja un poco (zigzag) */
+@media (min-width: 768px) {
+  .clases > div:nth-child(2) {
+    margin-top: 4rem;
+  }
+}
+
+/* ---------- OPINIONES: globos de diálogo ---------- */
+/* POSITION: el globo es relative y su piquito (::after) es absolute */
+.globo {
+  position: relative;
+  border: 4px solid var(--marino);
+  border-radius: 32px;
+  padding: 1.75rem;
+  margin: 0;
+}
+
+.globo::after {
+  content: "";
+  position: absolute;
+  left: 2.5rem;
+  bottom: -15px;
+  width: 26px;
+  height: 26px;
+  background-color: var(--espuma);
+  border-right: 4px solid var(--marino);
+  border-bottom: 4px solid var(--marino);
+  transform: rotate(45deg);
+}
+
+.opinion {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  margin: 0;
+}
+
+.opinion .globo {
+  flex-grow: 1;
+}
+
+.opinion figcaption {
+  padding: 1.5rem 0 0 2.5rem;
+  font-weight: 700;
+}
+
+/* ---------- INVITACIÓN ---------- */
+.invitacion {
+  background-color: var(--coral);
+  padding: 5rem 0 8rem;
+  text-align: center;
+}
+
+.invitacion p {
+  margin: 1rem 0 2rem;
+}
+
+/* ---------- PORTADA DE LAS PÁGINAS INTERNAS ---------- */
+/* POSITION: el sol (::before) es absolute dentro de la portada */
+.portada {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--coral);
+  padding: 5rem 0 4.5rem;
+  text-align: center;
+}
+
+.portada::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 2rem;
+  width: 560px;
+  height: 560px;
+  margin-left: -280px;
+  border-radius: 50%;
+  background-color: var(--sol);
+}
+
+/* El texto es relative para quedar por encima del sol */
+.portada .container {
+  position: relative;
+}
+
+.portada p {
+  max-width: 26rem;
+  margin: 0.75rem auto 0;
+}
+
+/* ---------- NOSOTROS ---------- */
+.relato h2 {
+  margin: 3rem 0 1rem;
+}
+
+.relato h3 {
+  margin: 1.75rem 0 0.75rem;
+}
+
+/* PSEUDOCLASE ESTRUCTURAL: el primer h2 no necesita margen arriba */
+.relato h2:first-child {
+  margin-top: 0;
+}
+
+.dibujo-ancho {
+  border: 6px solid var(--marino);
+  border-radius: 32px;
+  margin-top: 1rem;
+}
+
+.valores {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.valores li {
+  padding: 0.9rem 0;
+  border-bottom: 2px solid var(--marino);
+}
+
+.valores li:first-child {
+  border-top: 2px solid var(--marino);
+}
+
+.valores strong {
+  display: block;
+}
+
+/* separate + radius permite redondear las celdas como fichas */
+.ficha-horario {
+  border-collapse: separate;
+  border-spacing: 5px;
+  min-width: 640px;
+}
+
+/* Bootstrap pinta el fondo en cada celda, por eso se cambia ahí */
+.ficha-horario th,
+.ficha-horario td {
+  padding: 0.75rem;
+  border: none;
+  border-radius: 14px;
+  color: var(--marino);
+  background-color: transparent;
+}
+
+.ficha-horario td {
+  background-color: rgba(255, 198, 66, 0.45);
+}
+
+/* PSEUDOCLASE ESTRUCTURAL: filas pares en coral */
+.ficha-horario tbody tr:nth-child(even) td {
+  background-color: rgba(255, 111, 78, 0.4);
+}
+
+.ficha-horario thead th {
+  background-color: var(--marino);
+  color: var(--espuma);
+}
+
+.ficha-horario caption {
+  color: var(--marino);
+}
+
+.lateral {
+  background-color: var(--sol);
+  border-radius: 32px;
+  padding: 2rem;
+}
+
+.lateral h2 {
+  font-size: 1.35rem;
+}
+
+.lateral h3 {
+  margin-top: 2rem;
+}
+
+.lateral ol,
+.lateral ul {
+  padding-left: 1.25rem;
+}
+
+.lateral li {
+  margin-bottom: 0.75rem;
+}
+
+.lateral li::marker {
+  font-weight: 700;
+}
+
+/* ---------- PLANES: cada uno es un boleto con línea de corte ---------- */
+.boleto {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--sol);
+  border-radius: 28px;
+  transition: transform 0.2s;
+}
+
+.boleto:hover {
+  transform: rotate(-1.5deg);
+}
+
+/* PSEUDOCLASE ESTRUCTURAL: los colores se repiten cada 3 boletos */
+.boletos > div:nth-child(3n + 2) .boleto {
+  background-color: var(--coral);
+}
+
+.boletos > div:nth-child(3n) .boleto {
+  background-color: var(--marino);
+  color: var(--espuma);
+}
+
+.boleto-frente {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  padding: 2rem 1.75rem 1.5rem;
+}
+
+.boleto-frente h3 {
+  font-size: 1.35rem;
+  margin: 0 0 0.5rem;
+}
+
+.boleto-frente .disco {
+  width: 104px;
+  flex-shrink: 0;
+}
+
+.boleto-precio {
+  font-family: "Unbounded", sans-serif;
+  font-size: 2.1rem;
+  font-weight: 700;
+  line-height: 1.1;
+  margin: auto 0 0;
+  padding-top: 1.5rem;
+}
+
+.boleto-precio span {
+  font-family: "Figtree", sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* POSITION: talón relative y los dos huecos redondos absolute */
+.boleto-talon {
+  position: relative;
+  border-top: 4px dashed currentColor;
+  padding: 1.5rem 1.75rem 1.75rem;
+}
+
+.boleto-talon::before,
+.boleto-talon::after {
+  content: "";
+  position: absolute;
+  top: -14px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: var(--espuma);
+}
+
+.boleto-talon::before {
+  left: -12px;
+}
+
+.boleto-talon::after {
+  right: -12px;
+}
+
+.boleto-talon ul {
+  padding-left: 1.1rem;
+  margin: 0;
+}
+
+.boleto-talon li:not(:last-child) {
+  margin-bottom: 0.4rem;
+}
+
+/* Etiqueta sobre el borde del boleto (relative + absolute) */
+.cinta {
+  position: absolute;
+  top: -15px;
+  left: 1.5rem;
+  background-color: var(--marino);
+  color: var(--sol);
+  font-size: 0.9rem;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 0.2rem 1rem;
+  transform: rotate(-3deg);
+}
+
+/* ---------- CONTACTO ---------- */
+.plano {
+  margin: 0;
+}
+
+.plano img {
+  width: 100%;
+  border: 6px solid var(--marino);
+  border-radius: 32px;
+}
+
+.plano figcaption {
+  margin-top: 0.75rem;
+}
+
+.datos-contacto h2:not(:first-child) {
+  margin-top: 2.5rem;
+}
+
+.datos-contacto h2 {
+  font-size: 1.5rem;
+}
+
+address {
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+.horas {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Cada fila es flex: el día a la izquierda y la hora a la derecha */
+.horas li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1rem;
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+}
+
+/* PSEUDOCLASE ESTRUCTURAL: filas impares con fondo */
+.horas li:nth-child(odd) {
+  background-color: var(--sol);
+}
+
+.enlaces-redes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* ---------- PIE DE PÁGINA ---------- */
+/* POSITION: la ola (::before) se dibuja justo encima del pie */
+#pie-sitio {
+  position: relative;
+  background-color: var(--marino);
+  color: var(--espuma);
+  padding: 2.5rem 0;
+  text-align: center;
+}
+
+#pie-sitio::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% - 1px);
+  height: 40px;
+  background: url("../img/ola.svg") repeat-x center bottom;
+}
+
+#pie-sitio .nombre {
+  font-family: "Unbounded", sans-serif;
+  font-size: clamp(1.75rem, 6vw, 4rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--sol);
+}
+
+#pie-sitio .enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.75rem;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem;
+}
+
+#pie-sitio a {
+  color: var(--espuma);
+}
+
+#pie-sitio a:hover {
+  color: var(--marino);
+}
+
+#pie-sitio .legal {
+  font-size: 0.9rem;
+  margin: 2rem 0 0;
+}
+
+/* ---------- AJUSTES ---------- */
+@media (max-width: 991px) {
+  .boton-chico {
+    margin: 0.75rem 0;
+  }
+}
+
+@media (max-width: 576px) {
+  .bloque {
+    padding: 4rem 0;
+  }
+
+  .portada::before {
+    width: 380px;
+    height: 380px;
+    margin-left: -190px;
+  }
+}
+
+/* Si la persona pidió menos movimiento, se quitan las animaciones */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

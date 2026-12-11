@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hierro Caribe Fitness | Planes</title>
+  <meta name="description" content="Planes de membresía y clases grupales de Hierro Caribe Fitness con precios en pesos dominicanos.">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <!-- Fuentes: Unbounded (títulos) y Figtree (texto) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Unbounded:wght@400;700&display=swap" rel="stylesheet">
+  <!-- Bootstrap primero, luego mi hoja propia para que mis estilos no queden tapados -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/estilos.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ENCABEZADO + MENÚ (igual en todas las páginas) -->
+  <header id="encabezado">
+    <nav class="navbar navbar-expand-lg" aria-label="Menú principal">
+      <div class="container position-relative">
+        <a class="navbar-brand marca" href="index.html">
+          <img src="img/logo.svg" alt="Logo de Hierro Caribe Fitness: un disco de pesas como un sol sobre el mar" width="44" height="44">
+          Hierro Caribe
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu-principal" aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menú">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu-principal">
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+            <li class="nav-item"><a class="nav-link" href="nosotros.html">Nosotros</a></li>
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="catalogo.html">Planes</a></li>
+            <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+          </ul>
+          <a class="btn boton-marino boton-chico" href="contacto.html">Agenda tu visita</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="portada">
+      <div class="container">
+        <h1>Saca tu boleto</h1>
+        <p>Por mes o por clase, en pesos dominicanos y sin contrato de permanencia.</p>
+      </div>
+    </section>
+
+    <!-- CATÁLOGO ADAPTABLE: 1 columna en celular, 2 en tableta, 3 en pantalla ancha -->
+    <section class="bloque">
+      <div class="container">
+        <h2 class="visually-hidden">Planes y clases sueltas</h2>
+        <div class="row gx-4 gy-5 boletos">
+
+          <div class="col-12 col-md-6 col-lg-4">
+            <article class="boleto h-100">
+              <div class="boleto-frente">
+                <div class="d-flex justify-content-between align-items-start gap-3">
+                  <div>
+                    <h3>Plan Básico</h3>
+                    <p class="mb-0">Para quien entrena por su cuenta.</p>
+                  </div>
+                  <img class="disco" src="img/plan-basico.svg" alt="Ilustración de una mancuerna">
+                </div>
+                <p class="boleto-precio">RD$1,750 <span>al mes</span></p>
+              </div>
+              <div class="boleto-talon">
+                <ul>
+                  <li>Sala de pesas y cardio</li>
+                  <li>Todo el horario</li>
+                  <li>Lockers y duchas</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-4">
+            <article class="boleto h-100">
+              <span class="cinta">El favorito</span>
+              <div class="boleto-frente">
+                <div class="d-flex justify-content-between align-items-start gap-3">
+                  <div>
+                    <h3>Plan Premium</h3>
+                    <p class="mb-0">El plan más completo del gimnasio.</p>
+                  </div>
+                  <img class="disco" src="img/plan-premium.svg" alt="Ilustración de una persona levantando una barra sobre la cabeza">
+                </div>
+                <p class="boleto-precio">RD$2,900 <span>al mes</span></p>
+              </div>
+              <div class="boleto-talon">
+                <ul>
+                  <li>Todo lo del Plan Básico</li>
+                  <li>Todas las clases grupales</li>
+                  <li>Evaluación física mensual</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-4">
+            <article class="boleto h-100">
+              <div class="boleto-frente">
+                <div class="d-flex justify-content-between align-items-start gap-3">
+                  <div>
+                    <h3>Plan Estudiante</h3>
+                    <p class="mb-0">Con tu carnet universitario vigente.</p>
+                  </div>
+                  <img class="disco" src="img/plan-estudiante.svg" alt="Ilustración de una mancuerna con un birrete de graduación">
+                </div>
+                <p class="boleto-precio">RD$1,300 <span>al mes</span></p>
+              </div>
+              <div class="boleto-talon">
+                <ul>
+                  <li>Sala de pesas y cardio</li>
+                  <li>De 5:00 a.m. a 4:00 p.m.</li>
+                  <li>Una clase grupal por semana</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-4">
+            <article class="boleto h-100">
+              <div class="boleto-frente">
+                <div class="d-flex justify-content-between align-items-start gap-3">
+                  <div>
+                    <h3>Spinning</h3>
+                    <p class="mb-0">45 minutos de cardio con música.</p>
+                  </div>
+                  <img class="disco" src="img/clase-spinning.svg" alt="Ilustración de una bicicleta de spinning">
+                </div>
+                <p class="boleto-precio">RD$350 <span>por clase</span></p>
+              </div>
+              <div class="boleto-talon">
+                <ul>
+                  <li>Para todos los niveles</li>
+                  <li>Mar y jue 6:00 a.m.</li>
+                  <li>Lun y mié 8:00 p.m.</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-4">
+            <article class="boleto h-100">
+              <span class="cinta">Recién llegado</span>
+              <div class="boleto-frente">
+                <div class="d-flex justify-content-between align-items-start gap-3">
+                  <div>
+                    <h3>Boxeo</h3>
+                    <p class="mb-0">Técnica, saco y mucho sudor.</p>
+                  </div>
+                  <img class="disco" src="img/clase-boxeo.svg" alt="Ilustración de un guante de boxeo">
+                </div>
+                <p class="boleto-precio">RD$400 <span>por clase</span></p>
+              </div>
+              <div class="boleto-talon">
+                <ul>
+                  <li>Te prestamos guantes y vendas</li>
+                  <li>Lun y mié 6:30 p.m.</li>
+                  <li>Cupo de 12 personas</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-4">
+            <article class="boleto h-100">
+              <div class="boleto-frente">
+                <div class="d-flex justify-content-between align-items-start gap-3">
+                  <div>
+                    <h3>Yoga</h3>
+                    <p class="mb-0">Movilidad, respiración y core.</p>
+                  </div>
+                  <img class="disco" src="img/clase-yoga.svg" alt="Ilustración de una persona sentada en postura de yoga frente al sol">
+                </div>
+                <p class="boleto-precio">RD$350 <span>por clase</span></p>
+              </div>
+              <div class="boleto-talon">
+                <ul>
+                  <li>Ideal para recuperarte</li>
+                  <li>Lun, mié y vie 12:00 p.m.</li>
+                  <li>Colchonetas incluidas</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PIE DE PÁGINA (igual en todas las páginas) -->
+  <footer id="pie-sitio">
+    <div class="container">
+      <p class="nombre">Hierro Caribe</p>
+      <p>Pesas, clases y buena vibra en Bella Vista, Santo Domingo.</p>
+      <nav aria-label="Enlaces del pie">
+        <ul class="enlaces">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="catalogo.html">Planes</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+      <ul class="enlaces">
+        <li><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href="https://www.tiktok.com/" target="_blank" rel="noopener">TikTok</a></li>
+      </ul>
+      <p class="legal">&copy; 2026 Hierro Caribe Fitness. Proyecto académico TMM-201.</p>
+    </div>
+  </footer>
+
+  <!-- Único script permitido: el JavaScript de Bootstrap (para el menú colapsable) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
