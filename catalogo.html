@@ -16,6 +16,9 @@
 </head>
 <body>
 
+  <!-- Enlace para quien navega con teclado: salta el menú -->
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
   <!-- ENCABEZADO + MENÚ (igual en todas las páginas) -->
   <header id="encabezado">
     <nav class="navbar navbar-expand-lg" aria-label="Menú principal">
@@ -40,7 +43,7 @@
     </nav>
   </header>
 
-  <main>
+  <main id="contenido">
     <section class="portada">
       <div class="container">
         <h1>Saca tu boleto</h1>
@@ -188,6 +191,47 @@
             </article>
           </div>
 
+        </div>
+      </div>
+    </section>
+
+    <!-- PREGUNTAS: acordeón de Bootstrap con mis colores -->
+    <section class="bloque fondo-sol">
+      <div class="container">
+        <h2 class="bloque-titulo">Antes de decidirte</h2>
+        <div class="accordion preguntas" id="preguntas">
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#respuesta-1" aria-expanded="false" aria-controls="respuesta-1">¿Puedo tomar una clase sin ser miembro?</button>
+            </h3>
+            <div id="respuesta-1" class="accordion-collapse collapse" data-bs-parent="#preguntas">
+              <div class="accordion-body">Sí. Pagas la clase suelta en recepción y entras el mismo día, si queda cupo.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#respuesta-2" aria-expanded="false" aria-controls="respuesta-2">¿Qué llevo el primer día?</button>
+            </h3>
+            <div id="respuesta-2" class="accordion-collapse collapse" data-bs-parent="#preguntas">
+              <div class="accordion-body">Ropa cómoda, agua y tu cédula. Los guantes y las colchonetas los ponemos nosotros.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#respuesta-3" aria-expanded="false" aria-controls="respuesta-3">¿Cómo se paga?</button>
+            </h3>
+            <div id="respuesta-3" class="accordion-collapse collapse" data-bs-parent="#preguntas">
+              <div class="accordion-body">En efectivo, con tarjeta o por transferencia, al inicio de cada mes.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#respuesta-4" aria-expanded="false" aria-controls="respuesta-4">¿Y si quiero dejarlo?</button>
+            </h3>
+            <div id="respuesta-4" class="accordion-collapse collapse" data-bs-parent="#preguntas">
+              <div class="accordion-body">Avisas en recepción antes de que empiece el mes siguiente y listo. No hay penalidad.</div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

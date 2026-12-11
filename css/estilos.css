@@ -9,7 +9,7 @@
 
    Paleta (4 colores):
      --marino #0E3B43  textos, mar y fondos oscuros
-     --coral  #FF6F4E  sol / disco, fondos de acento
+     --coral  #FF7859  sol / disco, fondos de acento
      --sol    #FFC642  cielo, fondos de acento
      --espuma #F3FAF7  fondo de la página y texto sobre marino
    Fuentes (2): Unbounded para títulos, Figtree para texto.
@@ -17,7 +17,7 @@
 
 :root {
   --marino: #0E3B43;
-  --coral: #FF6F4E;
+  --coral: #FF7859;
   --sol: #FFC642;
   --espuma: #F3FAF7;
 }
@@ -83,7 +83,7 @@ a:hover {
 /* Borde visible al navegar con el teclado */
 a:focus-visible,
 button:focus-visible {
-  outline: 3px solid var(--coral);
+  outline: 3px solid currentColor;
   outline-offset: 3px;
 }
 
@@ -127,6 +127,26 @@ button:focus-visible {
 .navbar-toggler {
   border: 3px solid var(--marino);
   border-radius: 999px;
+}
+
+/* Las tres rayitas del menú en color marino */
+.navbar-toggler-icon {
+  background-image: url("../img/menu.svg");
+}
+
+/* POSITION: el enlace está escondido arriba y baja al usar Tab */
+.saltar {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 1100;
+  background-color: var(--sol);
+  padding: 0.75rem 1.25rem;
+  border-radius: 999px;
+}
+
+.saltar:focus {
+  top: 1rem;
 }
 
 /* En pantalla ancha el logo va centrado: enlaces | logo | botón */
@@ -440,7 +460,7 @@ button:focus-visible {
 
 /* PSEUDOCLASE ESTRUCTURAL: filas pares en coral */
 .ficha-horario tbody tr:nth-child(even) td {
-  background-color: rgba(255, 111, 78, 0.4);
+  background-color: rgba(255, 120, 89, 0.4);
 }
 
 .ficha-horario thead th {
@@ -584,6 +604,58 @@ button:focus-visible {
   transform: rotate(-3deg);
 }
 
+/* ---------- PREGUNTAS (acordeón de Bootstrap personalizado) ---------- */
+.preguntas {
+  max-width: 46rem;
+  margin: 0 auto 2rem;
+}
+
+.preguntas .accordion-item {
+  margin-bottom: 1rem;
+  border: 4px solid var(--marino);
+  border-radius: 28px;
+  overflow: hidden;
+  color: var(--marino);
+  background-color: var(--espuma);
+}
+
+.preguntas .accordion-button {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  padding: 1.1rem 1.5rem;
+  color: var(--marino);
+  background-color: var(--espuma);
+  box-shadow: none;
+}
+
+.preguntas .accordion-button:hover {
+  background-color: var(--sol);
+}
+
+/* Se cambia la flecha de Bootstrap por un + (cerrado) o un – (abierto) */
+.preguntas .accordion-button::after {
+  content: "–";
+  width: auto;
+  height: auto;
+  font-size: 1.75rem;
+  line-height: 1;
+  background: none;
+  transform: none;
+}
+
+.preguntas .accordion-button.collapsed::after {
+  content: "+";
+}
+
+.preguntas .accordion-button:focus-visible {
+  outline-offset: -8px;
+}
+
+.preguntas .accordion-body {
+  padding: 0 1.5rem 1.25rem;
+}
+
 /* ---------- CONTACTO ---------- */
 .plano {
   margin: 0;
@@ -659,7 +731,22 @@ address {
   right: 0;
   bottom: calc(100% - 1px);
   height: 40px;
-  background: url("../img/ola.svg") repeat-x center bottom;
+  background: url("../img/ola.svg") repeat-x 0 bottom;
+  animation: oleaje 10s linear infinite;
+}
+
+/* La ola mide 200px: al moverse 200px el dibujo calza y no se nota el corte */
+@keyframes oleaje {
+  to {
+    background-position-x: 200px;
+  }
+}
+
+/* Enlaces altos (44px) para tocarlos fácil con el dedo */
+#pie-sitio .enlaces a,
+.enlaces-redes a {
+  display: inline-block;
+  padding: 0.55rem 0.25rem;
 }
 
 #pie-sitio .nombre {
@@ -714,7 +801,9 @@ address {
 
 /* Si la persona pidió menos movimiento, se quitan las animaciones */
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *,
+  *::before {
     transition: none !important;
+    animation: none !important;
   }
 }
